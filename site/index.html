@@ -34,7 +34,9 @@
     h2 { font-size: 15px; color: var(--muted); font-weight: 600; margin: 24px 0 10px; }
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
     .card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
-    .card h3 { margin: 0 0 8px; font-size: 17px; }
+    .card h3 { margin: 0; font-size: 17px; }
+    .progress { font-size: 13px; color: var(--muted); margin: 2px 0 6px; }
+    .progress strong { color: var(--text); font-weight: 600; }
     .row { display: grid; grid-template-columns: 1fr auto; column-gap: 12px; padding: 8px 0; }
     .row + .row { border-top: 1px solid var(--line); }
     .name { font-size: 16px; font-weight: 600; }
@@ -88,8 +90,14 @@ function candidate(c) {
   </div>`;
 }
 
+function progress(r) {
+  if (r.stationsReported == null || !r.stationsTotal) return "";
+  const rate = (r.stationsReported / r.stationsTotal) * 100;
+  return `<div class="progress">已開票所 ${n(r.stationsReported)} / ${n(r.stationsTotal)}・開票率 <strong>${rate.toFixed(1)}%</strong></div>`;
+}
+
 function card(r) {
-  return `<article class="card"><h3>${esc(r.county)}</h3>${r.top2.map(candidate).join("")}</article>`;
+  return `<article class="card"><h3>${esc(r.county)}</h3>${progress(r)}${r.top2.map(candidate).join("")}</article>`;
 }
 
 fetch("data/mayors.json", { cache: "no-store" })
