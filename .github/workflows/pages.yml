@@ -3,17 +3,27 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main, claude/wizardly-turing-21en9h]
-    paths: ["site/**", ".github/workflows/pages.yml"]
+    paths: ["site/**", "scripts/**", ".github/workflows/pages.yml"]
   workflow_dispatch:
+    inputs:
+      fetch:
+        description: "部署前先抓中選會最新資料"
+        type: boolean
+        default: true
+  schedule:
+    # 每 15 分鐘抓一次中選會資料，到台灣時間 2026-11-29 01:00 為止（cron 為 UTC）
+    # UTC 11/28 12:00–16:45 = 台灣 11/28 20:00–00:45；UTC 17:00 = 台灣 01:00
+    - cron: "*/15 12-16 28 11 *"
+    - cron: "0 17 28 11 *"
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   deploy:
@@ -23,11 +33,43 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+
+      - name: Check schedule window
+        id: window
+        run: |
+          # cron 每年 11/28 都會觸發，只在 2026-11-29 01:00（台灣時間）以前抓資料
+          now=$(date -u +%s); end=$(date -u -d '2026-11-28T17:05:00Z' +%s)
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$now" -gt "$end" ]; then
+            echo "active=false" >> "$GITHUB_OUTPUT"; echo "已超過排程截止時間，略過"
+          else
+            echo "active=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Fetch CEC results
+        if: steps.window.outputs.active == 'true' && (github.event_name == 'schedule' || inputs.fetch)
+        run: python3 scripts/fetch_cec.py
+
+      - name: Commit updated data
+        if: steps.window.outputs.active == 'true' && (github.event_name == 'schedule' || inputs.fetch)
+        run: |
+          if git diff --quiet -- site/data/mayors.json; then echo "資料沒有變化"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/data/mayors.json
+          git commit -m "Update CEC results $(TZ=Asia/Taipei date '+%m/%d %H:%M')"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+
       - name: Validate JSON
+        if: steps.window.outputs.active == 'true'
         run: python3 -m json.tool site/data/mayors.json > /dev/null
+
       - uses: actions/configure-pages@v5
+        if: steps.window.outputs.active == 'true'
       - uses: actions/upload-pages-artifact@v3
+        if: steps.window.outputs.active == 'true'
         with:
           path: site
       - id: deployment
+        if: steps.window.outputs.active == 'true'
         uses: actions/deploy-pages@v4

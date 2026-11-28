@@ -98,17 +98,33 @@ def parse(html, name):
     }
 
 
+def load_previous():
+    try:
+        prev = json.loads(OUT.read_text(encoding="utf-8"))
+        return {r["county"]: r for r in prev.get("races", [])}
+    except (OSError, ValueError):
+        return {}
+
+
 def main():
-    races, errors = [], []
+    previous = load_previous()
+    races, errors, fetched = [], [], 0
     for code, name in COUNTIES:
         try:
-            races.append(parse(fetch(code), name))
+            race = parse(fetch(code), name)
+            if not race["top2"]:
+                raise ValueError("頁面沒有候選人資料")
+            races.append(race)
+            fetched += 1
         except Exception as e:  # noqa: BLE001
             errors.append(f"{name}: {e}")
+            if name in previous:  # 抓不到就沿用上一次的資料，避免縣市從頁面消失
+                races.append(previous[name])
     if errors:
-        print("抓取失敗：\n" + "\n".join(errors), file=sys.stderr)
-        if not races:
-            sys.exit(1)
+        print("抓取失敗（已沿用上次資料）：\n" + "\n".join(errors), file=sys.stderr)
+    if fetched == 0:
+        print("所有縣市都抓取失敗，不更新檔案", file=sys.stderr)
+        sys.exit(1)
     tw = timezone(timedelta(hours=8))
     out = {
         "source": "中央選舉委員會 115年地方公職人員選舉開票結果",
