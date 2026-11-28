@@ -3,99 +3,112 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>九合一選舉總覽</title>
-  <link rel="stylesheet" href="assets/style.css">
+  <title>縣市長得票</title>
+  <style>
+    :root {
+      --bg: #f6f6f4; --surface: #fff; --text: #1c1d1f; --muted: #656b74; --line: #e4e5e7;
+      --kmt: #1f5fbf; --dpp: #1b8a4b; --tpp: #2a9d9d; --ind: #7a6a9c; --other: #8a8f98;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #141517; --surface: #1d1f22; --text: #ececec; --muted: #9ba1a9; --line: #2e3136;
+        --kmt: #5b93e8; --dpp: #3fbf75; --tpp: #47c4c4; --ind: #a796cc; --other: #8f949c;
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #141517; --surface: #1d1f22; --text: #ececec; --muted: #9ba1a9; --line: #2e3136;
+      --kmt: #5b93e8; --dpp: #3fbf75; --tpp: #47c4c4; --ind: #a796cc; --other: #8f949c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text); line-height: 1.5;
+      font-family: system-ui, -apple-system, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+    main { max-width: 1040px; margin: 0 auto; padding: 28px 16px 48px; }
+    h1 { font-size: 26px; margin: 0 0 8px; }
+    .meta { display: flex; flex-wrap: wrap; gap: 4px 20px; color: var(--muted); font-size: 14px; margin-bottom: 6px; }
+    .meta strong { color: var(--text); font-weight: 600; }
+    .legend { color: var(--muted); font-size: 13px; margin: 0 0 20px; }
+    .legend u { color: var(--text); text-underline-offset: 3px; }
+    h2 { font-size: 15px; color: var(--muted); font-weight: 600; margin: 24px 0 10px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+    .card h3 { margin: 0 0 8px; font-size: 17px; }
+    .row { display: grid; grid-template-columns: 1fr auto; column-gap: 12px; padding: 8px 0; }
+    .row + .row { border-top: 1px solid var(--line); }
+    .name { font-size: 16px; font-weight: 600; }
+    .name u { text-decoration-thickness: 2px; text-underline-offset: 4px; }
+    .party { font-size: 13px; color: var(--muted); }
+    .party i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; }
+    .nums { text-align: right; }
+    .votes { font-size: 16px; font-weight: 600; }
+    .share { font-size: 13px; color: var(--muted); }
+    .bar { grid-column: 1 / -1; height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; margin-top: 6px; }
+    .bar span { display: block; height: 100%; }
+    footer { margin-top: 32px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+    footer a { color: inherit; }
+    .error { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+  </style>
 </head>
 <body>
 <main>
-  <h1>2026 九合一：22 縣市長版圖</h1>
-  <p class="lede" id="lede"></p>
-  <p class="notice" id="notice"></p>
+  <h1>2026 縣市長選舉 候選人得票</h1>
+  <div class="meta" id="meta"></div>
+  <p class="legend">各縣市顯示得票前兩名・<u>底線</u>＝現任爭取連任</p>
 
-  <div class="kpis" id="kpis"></div>
+  <div id="content"></div>
 
-  <h2>縣市長席次（已宣布＋領先）</h2>
-  <div class="card">
-    <div class="seatbar" id="seatbar"></div>
-    <div class="legend" id="seatlegend"></div>
-  </div>
-
-  <h2>版圖示意</h2>
-  <div class="mapwrap">
-    <div class="tilemap" id="tilemap" aria-label="台灣 22 縣市方格示意圖"></div>
-    <div class="card">
-      <strong>觀察重點</strong>
-      <ul id="insights" style="padding-left:18px;margin:8px 0 0"></ul>
-      <p class="legend" style="margin-top:12px">
-        <span><i class="c-KMT"></i>國民黨</span><span><i class="c-DPP"></i>民進黨</span>
-        <span><i class="c-IND"></i>無黨籍</span><span>淡色＝領先中</span><span>灰色＝拉鋸</span>
-      </p>
-    </div>
-  </div>
-
-  <h2>最接近的選戰</h2>
-  <div class="card tablewrap"><table id="closest"></table></div>
+  <footer id="footer"></footer>
 </main>
-<script src="assets/app.js"></script>
 <script>
-boot("index.html", (data) => {
-  const t = tally(data);
-  document.getElementById("lede").textContent = `投票日 ${data.electionDate}・${data.snapshot}`;
-  document.getElementById("notice").textContent = data.disclaimer;
+const PARTY = {
+  "中國國民黨": { short: "國民黨", color: "var(--kmt)" },
+  "民主進步黨": { short: "民進黨", color: "var(--dpp)" },
+  "台灣民眾黨": { short: "民眾黨", color: "var(--tpp)" },
+  "無黨籍及未經政黨推薦": { short: "無黨籍", color: "var(--ind)" },
+};
+const party = (p) => PARTY[p] ?? { short: p, color: "var(--other)" };
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const n = (v) => v.toLocaleString("zh-TW");
 
-  const order = ["KMT", "DPP", "TPP", "IND"].filter((p) => t[p]);
-  const kpis = order.map((p) => `<div class="card kpi">
-      <div class="label"><span class="dot c-${p}"></span>${partyName(data, p)}</div>
-      <div class="value t-${p}">${t[p].declared + t[p].leading}</div>
-      <div class="sub">宣布當選 ${t[p].declared}・領先 ${t[p].leading}</div></div>`);
-  kpis.push(`<div class="card kpi"><div class="label">激烈拉鋸</div><div class="value">${t.tossup}</div><div class="sub">差距 &lt; 1 個百分點</div></div>`);
-  document.getElementById("kpis").innerHTML = kpis.join("");
+function candidate(c) {
+  const p = party(c.party);
+  const name = c.incumbent ? `<u>${esc(c.name)}</u>` : esc(c.name);
+  return `<div class="row">
+    <div>
+      <div class="name">${name}</div>
+      <div class="party" title="${esc(c.party)}"><i style="background:${p.color}"></i>${esc(p.short)}</div>
+    </div>
+    <div class="nums">
+      <div class="votes">${n(c.votes)} 票</div>
+      <div class="share">${c.share.toFixed(2)}%</div>
+    </div>
+    <div class="bar"><span style="width:${c.share}%;background:${p.color}"></span></div>
+  </div>`;
+}
 
-  // seat bar: declared solid, leading hatched, tossup gray
-  const segs = [];
-  for (const p of order) {
-    for (let i = 0; i < t[p].declared; i++) segs.push(`<span class="c-${p}" style="flex:1" title="${partyName(data,p)} 宣布當選"></span>`);
-    for (let i = 0; i < t[p].leading; i++) segs.push(`<span class="c-${p} hatch" style="flex:1;opacity:.6" title="${partyName(data,p)} 領先"></span>`);
-  }
-  for (let i = 0; i < t.tossup; i++) segs.push(`<span style="flex:1;background:var(--line)" title="拉鋸"></span>`);
-  document.getElementById("seatbar").innerHTML = segs.join("");
-  document.getElementById("seatlegend").innerHTML =
-    `<span>每格＝1 縣市，共 ${data.races.length} 席</span><span>實色＝宣布當選</span><span>斜線＝領先中</span><span>灰＝拉鋸</span>`;
+function card(r) {
+  return `<article class="card"><h3>${esc(r.county)}</h3>${r.top2.map(candidate).join("")}</article>`;
+}
 
-  // tile map
-  const map = document.getElementById("tilemap");
-  map.innerHTML = data.races.map((r) => {
-    const [c, row] = r.grid;
-    const cls = r.status === "tossup" ? "tile tossup" : `tile c-${r.leader.party} ${r.status}`;
-    return `<a class="${cls}" href="races.html#${r.id}" style="grid-column:${c + 1};grid-row:${row + 1}"
-      title="${r.name}：${r.leader.name}（${partyName(data, r.leader.party)}）${data.statusLabels[r.status]}">
-      ${({新竹市:"竹市",新竹縣:"竹縣",嘉義市:"嘉市",嘉義縣:"嘉縣"})[r.name] ?? r.name.slice(0, 2)}<small>${r.status === "tossup" ? "" : r.leader.name}</small></a>`;
-  }).join("");
-
-  // insights (computed from data)
-  const six = data.races.filter((r) => r.tier === "六都");
-  const sixK = six.filter((r) => r.leader.party === "KMT").length;
-  const close = data.races.filter((r) => r.marginPct != null).sort((a, b) => a.marginPct - b.marginPct);
-  const ins = [
-    `六都目前 國民黨 ${sixK}、民進黨 ${six.length - sixK}：北部（台北、新北、桃園）偏藍，中南部（台中、台南、高雄）偏綠。`,
-    `新北市是六都中差距最小的一席（${pct(six.find(r=>r.id==="newtaipei").marginPct)}），結果決定藍營能否守住北台灣三都。`,
-    `雲林、花蓮兩縣差距都在 1 個百分點以內，可能要開到最後一票。`,
-    `新竹縣民進黨鄭朝方大幅領先，若確定將是本屆最受矚目的翻盤之一。`,
-    `外島（金門、連江、澎湖）與基隆、苗栗、南投、台東由國民黨守住。`,
-  ];
-  document.getElementById("insights").innerHTML = ins.map((s) => `<li>${s}</li>`).join("");
-
-  document.getElementById("closest").innerHTML =
-    `<thead><tr><th>縣市</th><th>領先者</th><th>次位</th><th class="num">票差</th><th class="num">差距</th><th>狀態</th></tr></thead><tbody>` +
-    close.slice(0, 8).map((r) => {
-      const [a, b] = r.candidates;
-      return `<tr><td><a href="races.html#${r.id}">${r.name}</a></td>
-        <td><span class="dot c-${a.party}"></span>${a.name}</td>
-        <td><span class="dot c-${b.party}"></span>${b.name}</td>
-        <td class="num">${fmt(r.margin)}</td><td class="num">${pct(r.marginPct)}</td>
-        <td>${statusBadge(data, r.status)}</td></tr>`;
-    }).join("") + `</tbody>`;
-});
+fetch("data/mayors.json", { cache: "no-store" })
+  .then((res) => { if (!res.ok) throw new Error(res.status); return res.json(); })
+  .then((d) => {
+    document.getElementById("meta").innerHTML =
+      `<span>資料更新時間：<strong>${esc(d.cecUpdated ?? "—")}</strong>（中選會）</span>` +
+      `<span>網站擷取時間：${esc(d.fetchedAt)}</span>`;
+    const groups = [["直轄市", "六都"], ["縣市", "縣市"]];
+    document.getElementById("content").innerHTML = groups.map(([tier, label]) =>
+      `<h2>${label}</h2><div class="grid">${d.races.filter((r) => r.tier === tier).map(card).join("")}</div>`
+    ).join("");
+    document.getElementById("footer").innerHTML =
+      `資料來源：<a href="${esc(d.sourceUrl)}" target="_blank" rel="noopener">${esc(d.source)}</a>。` +
+      `開票結果以中央選舉委員會公告為準。`;
+  })
+  .catch((e) => {
+    document.getElementById("content").innerHTML = `<p class="error">無法載入資料（${esc(e.message)}）</p>`;
+  });
 </script>
 </body>
 </html>

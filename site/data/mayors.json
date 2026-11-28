@@ -1,0 +1,580 @@
+{
+  "source": "中央選舉委員會 115年地方公職人員選舉開票結果",
+  "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/indexP.html",
+  "fetchedAt": "2026-11-28 20:35",
+  "cecUpdated": "11/28 20:34",
+  "races": [
+    {
+      "county": "臺北市",
+      "tier": "直轄市",
+      "stationsReported": 1706,
+      "stationsTotal": 1790,
+      "cecUpdated": "11/28 20:34",
+      "candidateCount": 6,
+      "top2": [
+        {
+          "number": 5,
+          "name": "蔣萬安",
+          "party": "中國國民黨",
+          "votes": 742158,
+          "share": 53.81,
+          "incumbent": true
+        },
+        {
+          "number": 3,
+          "name": "沈伯洋",
+          "party": "民主進步黨",
+          "votes": 628910,
+          "share": 45.6,
+          "incumbent": false
+        }
+      ]
+    },
+    {
+      "county": "新北市",
+      "tier": "直轄市",
+      "stationsReported": 2551,
+      "stationsTotal": 2728,
+      "cecUpdated": "11/28 20:33",
+      "candidateCount": 3,
+      "top2": [
+        {
+          "number": 3,
+          "name": "李四川",
+          "party": "中國國民黨",
+          "votes": 1031279,
+          "share": 50.98,
+          "incumbent": false
+        },
+        {
+          "number": 1,
+          "name": "蘇巧慧",
+          "party": "民主進步黨",
+          "votes": 980581,
+          "share": 48.48,
+          "incumbent": false
+        }
+      ]
+    },
+    {
+      "county": "桃園市",
+      "tier": "直轄市",
+      "stationsReported": 1423,
+      "stationsTotal": 1479,
+      "cecUpdated": "11/28 20:34",
+      "candidateCount": 2,
+      "top2": [
+        {
+          "number": 2,
+          "name": "張善政",
+          "party": "中國國民黨",
+          "votes": 619878,
+          "share": 55.67,
+          "incumbent": true
+        },
+        {
+          "number": 1,
+          "name": "黃世杰",
+          "party": "民主進步黨",
+          "votes": 493614,
+          "share": 44.33,
+          "incumbent": false
+        }
+      ]
+    },
+    {
+      "county": "臺中市",
+      "tier": "直轄市",
+      "stationsReported": 1921,
+      "stationsTotal": 1980,
+      "cecUpdated": "11/28 20:34",
+      "candidateCount": 3,
+      "top2": [
+        {
+          "number": 1,
+          "name": "何欣純",
+          "party": "民主進步黨",
+          "votes": 748235,
+          "share": 50.62,
+          "incumbent": false
+        },
+        {
+          "number": 3,
+          "name": "江啟臣",
+          "party": "中國國民黨",
+          "votes": 716253,
+          "share": 48.46,
+          "incumbent": false
+        }
+      ]
+    },
+    {
+      "county": "臺南市",
+      "tier": "直轄市",
+      "stationsReported": 1551,
+      "stationsTotal": 1563,
+      "cecUpdated": "11/28 20:34",
+      "candidateCount": 4,
+      "top2": [
+        {
+          "number": 3,
+          "name": "陳亭妃",
+          "party": "民主進步黨",
+          "votes": 514906,
+          "share": 52.45,
+          "incumbent": false
+        },
+        {
+          "number": 2,
+          "name": "謝龍介",
+          "party": "中國國民黨",
+          "votes": 439249,
+          "share": 44.74,
+          "incumbent": false
+        }
+      ]
+    },
+    {
+      "county": "高雄市",
+      "tier": "直轄市",
+      "stationsReported": 2073,
+      "stationsTotal": 2089,
+      "cecUpdated": "11/28 20:34",
+      "candidateCount": 5,
+      "top2": [
+        {
+          "number": 5,
+          "name": "賴瑞隆",
+          "party": "民主進步黨",
+          "votes": 769696,
+          "share": 52.98,
+          "incumbent": false
+        },
+        {
+          "number": 3,
+          "name": "柯志恩",
+          "party": "中國國民黨",
+          "votes": 664033,
+          "share": 45.71,
+          "incumbent": false
+        }
+      ]
+    },
+    {
+      "county": "基隆市",
+      "tier": "縣市",
+      "stationsReported": 267,
+      "stationsTotal": 288,
+      "cecUpdated": "11/28 20:34",
+      "candidateCount": 3,
+      "top2": [
+        {
+          "number": 3,
+          "name": "謝國樑",
+          "party": "中國國民黨",
+          "votes": 91281,
+          "share": 51.35,
+          "incumbent": true
+        },
+        {
+          "number": 1,
+          "name": "童子瑋",
+          "party": "民主進步黨",
+          "votes": 84482,
+          "share": 47.52,
+          "incumbent": false
+        }
+      ]
+    },
+    {
+      "county": "新竹市",
+      "tier": "縣市",
+      "stationsReported": 351,
+      "stationsTotal": 359,
+      "cecUpdated": "11/28 20:34",
+      "candidateCount": 3,
+      "top2": [
+        {
+          "number": 1,
+          "name": "高虹安",
+          "party": "無黨籍及未經政黨推薦",
+          "votes": 125270,
+          "share": 57.34,
+          "incumbent": true
+        },
+        {
+          "number": 3,
+          "name": "莊競程",
+          "party": "民主進步黨",
+          "votes": 86966,
+          "share": 39.8,
+          "incumbent": false
+        }
+      ]
+    },
+    {
+      "county": "新竹縣",
+      "tier": "縣市",
+      "stationsReported": 273,
+      "stationsTotal": 492,
+      "cecUpdated": "11/28 20:34",
+      "candidateCount": 3,
+      "top2": [
+        {
+          "number": 1,
+          "name": "鄭朝方",
+          "party": "民主進步黨",
+          "votes": 82428,
+          "share": 54.48,
+          "incumbent": false
+        },
+        {
+          "number": 2,
+          "name": "徐欣瑩",
+          "party": "中國國民黨",
+          "votes": 65421,
+          "share": 43.24,
+          "incumbent": false
+        }
+      ]
+    },
+    {
+      "county": "苗栗縣",
+      "tier": "縣市",
+      "stationsReported": 440,
+      "stationsTotal": 508,
+      "cecUpdated": "11/28 20:33",
+      "candidateCount": 2,
+      "top2": [
+        {
+          "number": 2,
+          "name": "鍾東錦",
+          "party": "中國國民黨",
+          "votes": 149442,
+          "share": 62.58,
+          "incumbent": true
+        },
+        {
+          "number": 1,
+          "name": "陳品安",
+          "party": "民主進步黨",
+          "votes": 89369,
+          "share": 37.42,
+          "incumbent": false
+        }
+      ]
+    },
+    {
+      "county": "彰化縣",
+      "tier": "縣市",
+      "stationsReported": 799,
+      "stationsTotal": 1087,
+      "cecUpdated": "11/28 20:34",
+      "candidateCount": 4,
+      "top2": [
+        {
+          "number": 1,
+          "name": "陳素月",
+          "party": "民主進步黨",
+          "votes": 214199,
+          "share": 46.85,
+          "incumbent": false
+        },
+        {
+          "number": 2,
+          "name": "魏平政",
+          "party": "中國國民黨",
+          "votes": 188576,
+          "share": 41.25,
+          "incumbent": false
+        }
+      ]
+    },
+    {
+      "county": "南投縣",
+      "tier": "縣市",
+      "stationsReported": 403,
+      "stationsTotal": 496,
+      "cecUpdated": "11/28 20:33",
+      "candidateCount": 2,
+      "top2": [
+        {
+          "number": 1,
+          "name": "許淑華",
+          "party": "中國國民黨",
+          "votes": 130255,
+          "share": 62.78,
+          "incumbent": true
+        },
+        {
+          "number": 2,
+          "name": "温世政",
+          "party": "民主進步黨",
+          "votes": 77237,
+          "share": 37.22,
+          "incumbent": false
+        }
+      ]
+    },
+    {
+      "county": "雲林縣",
+      "tier": "縣市",
+      "stationsReported": 541,
+      "stationsTotal": 638,
+      "cecUpdated": "11/28 20:34",
+      "candidateCount": 4,
+      "top2": [
+        {
+          "number": 2,
+          "name": "張嘉郡",
+          "party": "中國國民黨",
+          "votes": 143230,
+          "share": 49.24,
+          "incumbent": false
+        },
+        {
+          "number": 3,
+          "name": "劉建國",
+          "party": "民主進步黨",
+          "votes": 142896,
+          "share": 49.12,
+          "incumbent": false
+        }
+      ]
+    },
+    {
+      "county": "嘉義市",
+      "tier": "縣市",
+      "stationsReported": 220,
+      "stationsTotal": 221,
+      "cecUpdated": "11/28 20:34",
+      "candidateCount": 5,
+      "top2": [
+        {
+          "number": 4,
+          "name": "王美惠",
+          "party": "民主進步黨",
+          "votes": 69520,
+          "share": 53.31,
+          "incumbent": false
+        },
+        {
+          "number": 3,
+          "name": "張啓楷",
+          "party": "台灣民眾黨",
+          "votes": 55050,
+          "share": 42.22,
+          "incumbent": false
+        }
+      ]
+    },
+    {
+      "county": "嘉義縣",
+      "tier": "縣市",
+      "stationsReported": 484,
+      "stationsTotal": 540,
+      "cecUpdated": "11/28 20:34",
+      "candidateCount": 2,
+      "top2": [
+        {
+          "number": 2,
+          "name": "蔡易餘",
+          "party": "民主進步黨",
+          "votes": 125457,
+          "share": 56.03,
+          "incumbent": false
+        },
+        {
+          "number": 1,
+          "name": "吳品叡",
+          "party": "無黨籍及未經政黨推薦",
+          "votes": 98450,
+          "share": 43.97,
+          "incumbent": false
+        }
+      ]
+    },
+    {
+      "county": "屏東縣",
+      "tier": "縣市",
+      "stationsReported": 592,
+      "stationsTotal": 740,
+      "cecUpdated": "11/28 20:34",
+      "candidateCount": 2,
+      "top2": [
+        {
+          "number": 2,
+          "name": "周春米",
+          "party": "民主進步黨",
+          "votes": 207875,
+          "share": 61.7,
+          "incumbent": true
+        },
+        {
+          "number": 1,
+          "name": "蘇清泉",
+          "party": "中國國民黨",
+          "votes": 129063,
+          "share": 38.3,
+          "incumbent": false
+        }
+      ]
+    },
+    {
+      "county": "宜蘭縣",
+      "tier": "縣市",
+      "stationsReported": 363,
+      "stationsTotal": 436,
+      "cecUpdated": "11/28 20:34",
+      "candidateCount": 5,
+      "top2": [
+        {
+          "number": 1,
+          "name": "林國漳",
+          "party": "民主進步黨",
+          "votes": 104491,
+          "share": 53.63,
+          "incumbent": false
+        },
+        {
+          "number": 3,
+          "name": "吳宗憲",
+          "party": "中國國民黨",
+          "votes": 86489,
+          "share": 44.39,
+          "incumbent": false
+        }
+      ]
+    },
+    {
+      "county": "花蓮縣",
+      "tier": "縣市",
+      "stationsReported": 278,
+      "stationsTotal": 344,
+      "cecUpdated": "11/28 20:34",
+      "candidateCount": 4,
+      "top2": [
+        {
+          "number": 3,
+          "name": "游淑貞",
+          "party": "中國國民黨",
+          "votes": 48409,
+          "share": 38.01,
+          "incumbent": false
+        },
+        {
+          "number": 2,
+          "name": "張峻",
+          "party": "無黨籍及未經政黨推薦",
+          "votes": 47937,
+          "share": 37.64,
+          "incumbent": false
+        }
+      ]
+    },
+    {
+      "county": "臺東縣",
+      "tier": "縣市",
+      "stationsReported": 173,
+      "stationsTotal": 236,
+      "cecUpdated": "11/28 20:34",
+      "candidateCount": 4,
+      "top2": [
+        {
+          "number": 4,
+          "name": "吳秀華",
+          "party": "中國國民黨",
+          "votes": 44464,
+          "share": 61.8,
+          "incumbent": false
+        },
+        {
+          "number": 2,
+          "name": "陳瑩",
+          "party": "民主進步黨",
+          "votes": 25917,
+          "share": 36.02,
+          "incumbent": false
+        }
+      ]
+    },
+    {
+      "county": "澎湖縣",
+      "tier": "縣市",
+      "stationsReported": 111,
+      "stationsTotal": 121,
+      "cecUpdated": "11/28 20:34",
+      "candidateCount": 6,
+      "top2": [
+        {
+          "number": 5,
+          "name": "陳振中",
+          "party": "中國國民黨",
+          "votes": 18652,
+          "share": 41.54,
+          "incumbent": false
+        },
+        {
+          "number": 4,
+          "name": "吳淑瑾",
+          "party": "民主進步黨",
+          "votes": 14389,
+          "share": 32.05,
+          "incumbent": false
+        }
+      ]
+    },
+    {
+      "county": "金門縣",
+      "tier": "縣市",
+      "stationsReported": 101,
+      "stationsTotal": 101,
+      "cecUpdated": "11/28 20:34",
+      "candidateCount": 7,
+      "top2": [
+        {
+          "number": 5,
+          "name": "陳玉珍",
+          "party": "中國國民黨",
+          "votes": 28750,
+          "share": 63.5,
+          "incumbent": false
+        },
+        {
+          "number": 2,
+          "name": "李文良",
+          "party": "無黨籍及未經政黨推薦",
+          "votes": 13253,
+          "share": 29.27,
+          "incumbent": false
+        }
+      ]
+    },
+    {
+      "county": "連江縣",
+      "tier": "縣市",
+      "stationsReported": 8,
+      "stationsTotal": 12,
+      "cecUpdated": "11/28 20:34",
+      "candidateCount": 2,
+      "top2": [
+        {
+          "number": 1,
+          "name": "王忠銘",
+          "party": "中國國民黨",
+          "votes": 2766,
+          "share": 58.29,
+          "incumbent": true
+        },
+        {
+          "number": 2,
+          "name": "曹爾元",
+          "party": "無黨籍及未經政黨推薦",
+          "votes": 1979,
+          "share": 41.71,
+          "incumbent": false
+        }
+      ]
+    }
+  ]
+}
