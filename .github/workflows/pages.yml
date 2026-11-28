@@ -45,24 +45,32 @@ jobs:
             echo "active=true" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Fetch CEC results
+      - name: Fetch CEC mayor results
         if: steps.window.outputs.active == 'true' && (github.event_name == 'schedule' || inputs.fetch)
+        continue-on-error: true
         run: python3 scripts/fetch_cec.py
+
+      - name: Fetch CEC council results
+        if: steps.window.outputs.active == 'true' && (github.event_name == 'schedule' || inputs.fetch)
+        continue-on-error: true
+        run: python3 scripts/fetch_cec_council.py
 
       - name: Commit updated data
         if: steps.window.outputs.active == 'true' && (github.event_name == 'schedule' || inputs.fetch)
         run: |
-          if git diff --quiet -- site/data/mayors.json; then echo "資料沒有變化"; exit 0; fi
+          if git diff --quiet -- site/data/; then echo "資料沒有變化"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add site/data/mayors.json
+          git add site/data/mayors.json site/data/councils.json
           git commit -m "Update CEC results $(TZ=Asia/Taipei date '+%m/%d %H:%M')"
           git pull --rebase origin "${GITHUB_REF_NAME}"
           git push origin "HEAD:${GITHUB_REF_NAME}"
 
       - name: Validate JSON
         if: steps.window.outputs.active == 'true'
-        run: python3 -m json.tool site/data/mayors.json > /dev/null
+        run: |
+          python3 -m json.tool site/data/mayors.json > /dev/null
+          python3 -m json.tool site/data/councils.json > /dev/null
 
       - uses: actions/configure-pages@v5
         if: steps.window.outputs.active == 'true'

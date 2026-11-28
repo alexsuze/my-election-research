@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>縣市議員得票</title>
+<style>
+  :root { --ink:#1d1d1b; --muted:#6b6a66; --line:#e3e2dc; --bg:#fbfbf9; --surface:#fff; --soft:#f3f2ee; --head:#f7f6f2;
+          --safe:#e3f1e6; --safe-ink:#1b5e2b; --edge:#fff2d6; --warn-ink:#8a4b00; --warn-bg:#fff6e6; --warn-line:#f3d9a8; --safebar:#3c9a55; --bar:#c9c7bf; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --ink:#ecebe7; --muted:#a19f99; --line:#34332f; --bg:#161614; --surface:#1f1f1c; --soft:#2a2a26; --head:#252521;
+      --safe:#1d3324; --safe-ink:#7fd096; --edge:#3a3020; --warn-ink:#f0bd6e; --warn-bg:#2d2416; --warn-line:#5a4422; --safebar:#4fb36a; --bar:#55534d; }
+  }
+  :root[data-theme="dark"] { --ink:#ecebe7; --muted:#a19f99; --line:#34332f; --bg:#161614; --surface:#1f1f1c; --soft:#2a2a26; --head:#252521;
+      --safe:#1d3324; --safe-ink:#7fd096; --edge:#3a3020; --warn-ink:#f0bd6e; --warn-bg:#2d2416; --warn-line:#5a4422; --safebar:#4fb36a; --bar:#55534d; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif; line-height:1.6; font-variant-numeric:tabular-nums; }
+  main { max-width:1100px; margin:0 auto; padding:24px 16px 60px; }
+  .nav { display:flex; gap:4px; margin-bottom:18px; font-size:14px; }
+  .nav a { text-decoration:none; color:var(--muted); padding:4px 12px; border-radius:999px; border:1px solid var(--line); }
+  .nav a[aria-current="page"] { color:var(--ink); background:var(--surface); font-weight:600; }
+  h1 { font-size:24px; font-weight:600; margin:0 0 6px; }
+  .stamp { display:flex; flex-wrap:wrap; gap:10px; margin:10px 0 6px; }
+  .stamp span { background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:6px 12px; font-size:14px; }
+  .stamp b { font-weight:600; }
+  .warn { font-size:13px; color:var(--warn-ink); background:var(--warn-bg); border:1px solid var(--warn-line); border-radius:8px; padding:8px 12px; margin:10px 0 18px; }
+  .legend { display:flex; gap:18px; flex-wrap:wrap; font-size:13px; color:var(--muted); margin-bottom:14px; }
+  .legend i { display:inline-block; width:14px; height:14px; border-radius:3px; vertical-align:-2px; margin-right:6px; border:1px solid var(--line); }
+  .summary { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin-bottom:22px; }
+  .summary h2 { font-size:16px; margin:0 0 8px; font-weight:600; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; }
+  .chip { border-radius:999px; padding:4px 12px; font-size:14px; background:var(--soft); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(480px, 100%), 1fr)); gap:18px; }
+  .card { background:var(--surface); border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+  .card h3 { margin:0; padding:12px 14px; font-size:16px; font-weight:600; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; gap:4px 8px; flex-wrap:wrap; }
+  .card h3 small { color:var(--muted); font-weight:400; font-size:13px; }
+  .tablewrap { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th, td { padding:6px 7px; border-bottom:1px solid var(--line); text-align:right; white-space:nowrap; }
+  th:first-child, td:first-child { padding-left:12px; } th:last-child, td:last-child { padding-right:12px; }
+  th:nth-child(2), td:nth-child(2), th:nth-child(3), td:nth-child(3) { text-align:left; }
+  td:nth-child(2), td:nth-child(3) { white-space:normal; word-break:keep-all; min-width:4.5em; }
+  td:nth-child(2) small { white-space:nowrap; }
+  td:nth-child(4), td:nth-child(5) { text-align:center; color:var(--muted); }
+  thead th { color:var(--muted); font-weight:500; background:var(--head); font-size:13px; }
+  tr.safe td { background:var(--safe); }
+  tr.safe td:nth-child(2) { color:var(--safe-ink); font-weight:600; }
+  tr.edge td { background:var(--edge); }
+  .dot { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:6px; vertical-align:0; }
+  .bar { display:inline-block; height:6px; border-radius:3px; background:var(--bar); vertical-align:middle; margin-left:6px; }
+  tr.safe .bar { background:var(--safebar); }
+  .note { font-size:13px; color:var(--muted); margin-top:22px; padding-left:18px; }
+  .note li { margin-bottom:4px; }
+  .tabs { display:flex; flex-wrap:wrap; gap:6px; margin:16px 0 14px; padding-bottom:12px; border-bottom:1px solid var(--line); }
+  .tab { border:1px solid var(--line); background:var(--soft); padding:5px 12px; border-radius:999px; font-size:14px; cursor:pointer; color:var(--muted); font-family:inherit; }
+  .tab.on { background:var(--ink); border-color:var(--ink); color:var(--bg); font-weight:600; }
+  @media (max-width: 640px) {
+    .tabs { flex-wrap:nowrap; overflow-x:auto; margin-left:-16px; margin-right:-16px; padding:0 16px 12px; scrollbar-width:thin; }
+    .tab { flex:0 0 auto; }
+  }
+  .inc { text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:3px; }
+  .error { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:16px; }
+</style>
+</head>
+<body>
+<main>
+<nav class="nav"><a href="index.html">縣市長</a><a href="council.html" aria-current="page">縣市議員</a></nav>
+<h1>2026 縣市議員選舉　各選區候選人得票</h1>
+<div class="stamp" id="stamp"></div>
+<div class="warn">這是開票中的快照，最後幾席仍可能變動。正確結果以中選會公告為準，中選會預定 12 月 4 日公告當選名單。</div>
+<div class="legend">
+  <span><i style="background:var(--safe)"></i>安全名單：暫時排在應選席次以內</span>
+  <span><i style="background:var(--edge)"></i>邊緣：席次外的第一名</span>
+  <span><span class="inc">底線</span>：現任議員</span>
+</div>
+<div class="tabs" id="tabs" role="tablist"></div>
+<section id="pane"></section>
+<ul class="note" id="notes"></ul>
+</main>
+<script>
+const PARTY_COLOR = {'中國國民黨':'#1F5FBF','民主進步黨':'#1E9E4A','台灣民眾黨':'#28C8C8','新黨':'#F2C000','社會民主黨':'#E8457A','時代力量':'#F28C28','台灣基進':'#A0522D','親民黨':'#FF6600'};
+const SHORT = { '中國國民黨':'國民黨','民主進步黨':'民進黨','無黨籍及未經政黨推薦':'無黨籍' };
+const ORDER = ['國民黨','民進黨','台灣民眾黨','社會民主黨','新黨','時代力量','台灣基進','親民黨','無黨籍'];
+const pc = p => PARTY_COLOR[p] || '#8C8C8C';
+const sp = p => SHORT[p] || p;
+const fmt = n => n.toLocaleString('zh-TW');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+// 安全名單：依得票取應選席次，名單內女性不足婦女保障名額時，以得票最高的女性替換最後一位男性
+function safeList(d) {
+  const rows = d.candidates;
+  const safe = new Set(rows.slice(0, d.seats).map(r => r.no));
+  let womenIn = rows.filter(r => safe.has(r.no) && r.gender === '女').length;
+  const swap = new Set();
+  while (womenIn < d.women) {
+    const w = rows.find(r => !safe.has(r.no) && r.gender === '女'); if (!w) break;
+    const m = [...rows].reverse().find(r => safe.has(r.no) && r.gender === '男'); if (!m) break;
+    safe.delete(m.no); safe.add(w.no); swap.add(w.no); womenIn++;
+  }
+  return { safe, swap };
+}
+
+function districtCard(d, sum) {
+  const rows = d.candidates;
+  const { safe, swap } = safeList(d);
+  const outside = rows.filter(r => !safe.has(r.no));
+  const edge = outside.length ? outside[0].no : null;
+  const lastSafe = rows.filter(r => safe.has(r.no)).slice(-1)[0];
+  const max = rows[0].votes || 1;
+  const body = rows.map((r, i) => {
+    const s = safe.has(r.no);
+    if (s) sum[sp(r.party)] = (sum[sp(r.party)] || 0) + 1;
+    const cls = s ? 'safe' : (r.no === edge ? 'edge' : '');
+    const nm = r.inc ? `<span class="inc">${esc(r.name)}</span>` : esc(r.name);
+    const tag = swap.has(r.no) ? ' <small>(婦女保障)</small>' : '';
+    return `<tr class="${cls}"><td>${i + 1}</td><td>${nm}${tag}</td><td><span class="dot" style="background:${pc(r.party)}"></span>${esc(sp(r.party))}</td><td>${r.no}</td><td>${esc(r.gender)}</td><td>${fmt(r.votes)}</td><td>${r.share.toFixed(2)}%<span class="bar" style="width:${Math.round(r.votes / max * 40)}px"></span></td></tr>`;
+  }).join('');
+  const gap = edge != null && lastSafe ? `｜最後一席領先 ${fmt(lastSafe.votes - outside[0].votes)} 票` : '';
+  const prog = d.total ? `已送 ${fmt(d.sent)}/${fmt(d.total)} 所（${(d.sent / d.total * 100).toFixed(0)}%）` : '';
+  const title = d.kind === '區域' ? `第 ${d.no} 選區（${esc(d.area)}）` : `第 ${d.no} 選區（${esc(d.kind)}）`;
+  return `<div class="card"><h3>${title}<small>應選 ${d.seats} 席（婦女保障 ${d.women}）・${prog}・${esc(d.updated || '')}${gap}</small></h3>
+    <div class="tablewrap"><table><thead><tr><th>排名</th><th>候選人</th><th>政黨</th><th>號次</th><th>性別</th><th>得票數</th><th>得票率</th></tr></thead><tbody>${body}</tbody></table></div></div>`;
+}
+
+function renderCounty(c) {
+  const sum = {};
+  const cards = c.districts.map(d => districtCard(d, sum)).join('');
+  const seats = c.districts.reduce((a, d) => a + (d.seats || 0), 0);
+  const rank = k => { const i = ORDER.indexOf(k); return i < 0 ? 50 : i; };
+  const total = Object.values(sum).reduce((a, b) => a + b, 0);
+  const chips = Object.entries(sum).sort((a, b) => rank(a[0]) - rank(b[0]) || b[1] - a[1])
+    .map(([k, v]) => `<span class="chip">${esc(k)} ${v} 席</span>`).join('') + `<span class="chip">合計 ${total} / ${seats}</span>`;
+  const latest = c.districts.map(d => d.updated).filter(Boolean).sort().slice(-1)[0] || '—';
+  const incNote = c.hasIncumbentList ? '' : '<div class="warn">本縣市尚未建立現任議員名單，候選人名稱不標示底線。</div>';
+  document.getElementById('pane').innerHTML =
+    `<div class="stamp"><span>${esc(c.county)}資料時間：<b>${esc(latest)}</b></span><span>應選 <b>${seats}</b> 席・${c.districts.length} 個選區</span></div>${incNote}
+     <div class="summary"><h2>暫時在安全名單內的席次（依政黨）</h2><div class="chips">${chips}</div></div>
+     <div class="grid">${cards}</div>`;
+}
+
+fetch('data/councils.json', { cache: 'no-store' })
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(D => {
+    document.getElementById('stamp').innerHTML =
+      `<span>資料來源：<b><a href="${esc(D.sourceUrl)}" target="_blank" rel="noopener" style="color:inherit">中選會計票資訊網站</a></b>（已完成投票所之累計資料）</span>` +
+      `<span>資料更新時間：<b>${esc(D.cecUpdated || '—')}</b>（中選會）</span>` +
+      `<span>網站擷取時間：<b>${esc(D.fetchedAt)}</b></span>`;
+    const tabs = document.getElementById('tabs');
+    const seatsOf = c => c.districts.reduce((a, d) => a + (d.seats || 0), 0);
+    tabs.innerHTML = D.counties.map((c, i) =>
+      `<button class="tab" role="tab" data-i="${i}">${esc(c.county)}（${seatsOf(c)} 席）</button>`).join('');
+    const select = i => {
+      tabs.querySelectorAll('.tab').forEach(b => { const on = +b.dataset.i === i; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+      renderCounty(D.counties[i]);
+      tabs.querySelector('.tab.on')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      history.replaceState(null, '', '#' + encodeURIComponent(D.counties[i].county));
+    };
+    tabs.addEventListener('click', e => { const b = e.target.closest('.tab'); if (b) select(+b.dataset.i); });
+    const fromHash = D.counties.findIndex(c => c.county === decodeURIComponent(location.hash.slice(1)));
+    select(fromHash >= 0 ? fromHash : 0);
+
+    const withInc = D.counties.filter(c => c.hasIncumbentList).map(c => c.county).join('、') || '無';
+    document.getElementById('notes').innerHTML = [
+      '得票數、得票率、號次、性別、應選人數、婦女應當選名額均直接取自中選會計票資訊網站，每 15 分鐘自動更新。',
+      '「安全名單」依得票排名取應選席次，並檢查婦女保障名額；若名單內女性不足，會以得票最高的女性替換最後一位男性。原住民選區的婦女保障是跨選區比較，這裡只在同一選區內簡化處理。',
+      `現任議員底線目前只標示：${esc(withInc)}（臺北市為第 14 屆、新北市為第 4 屆目前仍在任者，依維基百科整理，以姓名比對）。`,
+      '只有 1 人參選的選區（同額競選），需達法定最低得票門檻才能當選。',
+    ].map(t => `<li>${t}</li>`).join('');
+  })
+  .catch(e => { document.getElementById('pane').innerHTML = `<p class="error">無法載入資料（${esc(e.message)}）</p>`; });
+</script>
+</body>
+</html>

@@ -26,6 +26,9 @@
       font-variant-numeric: tabular-nums;
     }
     main { max-width: 1040px; margin: 0 auto; padding: 28px 16px 48px; }
+    .nav { display: flex; gap: 4px; margin-bottom: 18px; font-size: 14px; }
+    .nav a { text-decoration: none; color: var(--muted); padding: 4px 12px; border-radius: 999px; border: 1px solid var(--line); }
+    .nav a[aria-current="page"] { color: var(--text); background: var(--surface); font-weight: 600; }
     h1 { font-size: 26px; margin: 0 0 8px; }
     .meta { display: flex; flex-wrap: wrap; gap: 4px 20px; color: var(--muted); font-size: 14px; margin-bottom: 6px; }
     .meta strong { color: var(--text); font-weight: 600; }
@@ -55,6 +58,7 @@
 </head>
 <body>
 <main>
+  <nav class="nav"><a href="index.html" aria-current="page">縣市長</a><a href="council.html">縣市議員</a></nav>
   <h1>2026 縣市長選舉 候選人得票</h1>
   <div class="meta" id="meta"></div>
   <p class="legend">各縣市顯示得票前兩名・<u>底線</u>＝現任爭取連任</p>
