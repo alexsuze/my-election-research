@@ -4,15 +4,17 @@
 
 | 頁面 | 內容 |
 | --- | --- |
-| `site/index.html` | 總覽：政黨席次、方格版圖、最接近的選戰 |
-| `site/races.html` | 22 縣市長逐一結果（可篩選六都／未定） |
-| `site/referendum.html` | 公投第 22 案：同意票 vs. 門檻、開票進度 |
+| `site/index.html` | 22 縣市長得票前兩名（候選人、政黨、得票數、得票率；底線＝現任爭取連任） |
 
-所有數字都來自 `site/data/results.json`。更新結果只要改這個檔案並 push，網站就會自動重新部署。
+## 資料
 
-- `status`：`declared`（宣布當選）、`leading`（領先中）、`tossup`（拉鋸）
-- `votes` 為 `null` 時，頁面顯示「—」
-- `grid` 是方格版圖上的 `[欄, 列]` 位置
+資料來源為中選會開票網站（https://vote.cec.gov.tw/2026-local/）。執行下列指令會重新抓取並寫入 `site/data/mayors.json`：
+
+```bash
+python3 scripts/fetch_cec.py
+```
+
+中選會頁面沒有標示現任，現任名單寫在 `scripts/fetch_cec.py` 的 `INCUMBENTS`，需人工維護。
 
 ## 本機預覽
 
@@ -23,5 +25,3 @@ cd site && python3 -m http.server 8000
 ## 啟用 GitHub Pages（只需設定一次）
 
 Repo → Settings → Pages → Build and deployment → Source 選 **GitHub Actions**。
-
-> 目前資料為 2026-11-28 晚間開票中的快照，非中選會正式結果。
