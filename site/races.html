@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>縣市長開票結果</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+  <h1>22 縣市長開票結果</h1>
+  <p class="lede">得票率以表列候選人票數合計計算；「—」表示尚未取得票數。</p>
+  <div class="filters" id="filters"></div>
+  <div class="races" id="races"></div>
+</main>
+<script src="assets/app.js"></script>
+<script>
+boot("races.html", (data) => {
+  const FILTERS = [
+    ["all", "全部", () => true],
+    ["six", "六都", (r) => r.tier === "六都"],
+    ["county", "其他縣市", (r) => r.tier === "縣市"],
+    ["close", "未定（領先／拉鋸）", (r) => r.status !== "declared"],
+  ];
+  let active = "all";
+
+  const card = (r) => `<article class="card race" id="${r.id}">
+    <h3>${r.name} ${statusBadge(data, r.status)}</h3>
+    ${r.candidates.map((c) => `<div class="cand">
+        <span><span class="dot c-${c.party}"></span>${c.name}
+          <span style="color:var(--muted);font-size:12px">${partyName(data, c.party)}${c.incumbent ? "・現任" : ""}</span></span>
+        <span>${fmt(c.votes)} <span style="color:var(--muted)">${pct(c.share)}</span></span>
+        ${c.share != null ? `<div class="bar"><span class="c-${c.party}" style="width:${c.share}%"></span></div>` : ""}
+      </div>`).join("")}
+    ${r.margin != null ? `<div class="margin">票差 ${fmt(r.margin)}（${pct(r.marginPct)}）</div>` : ""}
+    ${r.note ? `<div class="note">註：${r.note}</div>` : ""}
+  </article>`;
+
+  function render() {
+    const f = FILTERS.find(([k]) => k === active)[2];
+    document.getElementById("filters").innerHTML = FILTERS.map(([k, label]) =>
+      `<button data-k="${k}" aria-pressed="${k === active}">${label}</button>`).join("");
+    document.getElementById("races").innerHTML = data.races.filter(f).map(card).join("");
+  }
+  document.getElementById("filters").addEventListener("click", (e) => {
+    const k = e.target.dataset?.k; if (k) { active = k; render(); }
+  });
+  render();
+  if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+});
+</script>
+</body>
+</html>
