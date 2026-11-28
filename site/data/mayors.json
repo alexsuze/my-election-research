@@ -1,15 +1,15 @@
 {
   "source": "中央選舉委員會 115年地方公職人員選舉開票結果",
   "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/indexP.html",
-  "fetchedAt": "2026-11-28 23:50",
-  "cecUpdated": "11/28 23:49",
+  "fetchedAt": "2026-11-29 00:11",
+  "cecUpdated": "11/29 00:10",
   "races": [
     {
       "county": "臺北市",
       "tier": "直轄市",
       "stationsReported": 1790,
       "stationsTotal": 1790,
-      "cecUpdated": "11/28 23:48",
+      "cecUpdated": "11/29 00:10",
       "candidateCount": 6,
       "top2": [
         {
@@ -35,7 +35,7 @@
       "tier": "直轄市",
       "stationsReported": 2728,
       "stationsTotal": 2728,
-      "cecUpdated": "11/28 23:48",
+      "cecUpdated": "11/29 00:10",
       "candidateCount": 3,
       "top2": [
         {
@@ -61,7 +61,7 @@
       "tier": "直轄市",
       "stationsReported": 1479,
       "stationsTotal": 1479,
-      "cecUpdated": "11/28 23:49",
+      "cecUpdated": "11/29 00:10",
       "candidateCount": 2,
       "top2": [
         {
@@ -87,7 +87,7 @@
       "tier": "直轄市",
       "stationsReported": 1980,
       "stationsTotal": 1980,
-      "cecUpdated": "11/28 23:48",
+      "cecUpdated": "11/29 00:10",
       "candidateCount": 3,
       "top2": [
         {
@@ -113,7 +113,7 @@
       "tier": "直轄市",
       "stationsReported": 1563,
       "stationsTotal": 1563,
-      "cecUpdated": "11/28 23:48",
+      "cecUpdated": "11/29 00:10",
       "candidateCount": 4,
       "top2": [
         {
@@ -139,7 +139,7 @@
       "tier": "直轄市",
       "stationsReported": 2089,
       "stationsTotal": 2089,
-      "cecUpdated": "11/28 23:48",
+      "cecUpdated": "11/29 00:10",
       "candidateCount": 5,
       "top2": [
         {
@@ -165,7 +165,7 @@
       "tier": "縣市",
       "stationsReported": 288,
       "stationsTotal": 288,
-      "cecUpdated": "11/28 23:48",
+      "cecUpdated": "11/29 00:10",
       "candidateCount": 3,
       "top2": [
         {
@@ -191,7 +191,7 @@
       "tier": "縣市",
       "stationsReported": 359,
       "stationsTotal": 359,
-      "cecUpdated": "11/28 23:49",
+      "cecUpdated": "11/29 00:10",
       "candidateCount": 3,
       "top2": [
         {
@@ -215,25 +215,25 @@
     {
       "county": "新竹縣",
       "tier": "縣市",
-      "stationsReported": 491,
+      "stationsReported": 492,
       "stationsTotal": 492,
-      "cecUpdated": "11/28 23:48",
+      "cecUpdated": "11/29 00:10",
       "candidateCount": 3,
       "top2": [
         {
           "number": 1,
           "name": "鄭朝方",
           "party": "民主進步黨",
-          "votes": 173924,
-          "share": 57.33,
+          "votes": 174384,
+          "share": 57.35,
           "incumbent": false
         },
         {
           "number": 2,
           "name": "徐欣瑩",
           "party": "中國國民黨",
-          "votes": 122576,
-          "share": 40.4,
+          "votes": 122785,
+          "share": 40.38,
           "incumbent": false
         }
       ]
@@ -243,7 +243,7 @@
       "tier": "縣市",
       "stationsReported": 508,
       "stationsTotal": 508,
-      "cecUpdated": "11/28 23:48",
+      "cecUpdated": "11/29 00:10",
       "candidateCount": 2,
       "top2": [
         {
@@ -269,7 +269,7 @@
       "tier": "縣市",
       "stationsReported": 1087,
       "stationsTotal": 1087,
-      "cecUpdated": "11/28 23:48",
+      "cecUpdated": "11/29 00:10",
       "candidateCount": 4,
       "top2": [
         {
@@ -295,7 +295,7 @@
       "tier": "縣市",
       "stationsReported": 496,
       "stationsTotal": 496,
-      "cecUpdated": "11/28 23:48",
+      "cecUpdated": "11/29 00:10",
       "candidateCount": 2,
       "top2": [
         {
@@ -321,7 +321,7 @@
       "tier": "縣市",
       "stationsReported": 638,
       "stationsTotal": 638,
-      "cecUpdated": "11/28 23:48",
+      "cecUpdated": "11/29 00:10",
       "candidateCount": 4,
       "top2": [
         {
@@ -347,7 +347,7 @@
       "tier": "縣市",
       "stationsReported": 221,
       "stationsTotal": 221,
-      "cecUpdated": "11/28 23:48",
+      "cecUpdated": "11/29 00:10",
       "candidateCount": 5,
       "top2": [
         {
@@ -373,7 +373,7 @@
       "tier": "縣市",
       "stationsReported": 540,
       "stationsTotal": 540,
-      "cecUpdated": "11/28 23:49",
+      "cecUpdated": "11/29 00:10",
       "candidateCount": 2,
       "top2": [
         {
@@ -399,7 +399,7 @@
       "tier": "縣市",
       "stationsReported": 740,
       "stationsTotal": 740,
-      "cecUpdated": "11/28 23:49",
+      "cecUpdated": "11/29 00:10",
       "candidateCount": 2,
       "top2": [
         {
@@ -425,7 +425,7 @@
       "tier": "縣市",
       "stationsReported": 436,
       "stationsTotal": 436,
-      "cecUpdated": "11/28 23:48",
+      "cecUpdated": "11/29 00:10",
       "candidateCount": 5,
       "top2": [
         {
@@ -451,7 +451,7 @@
       "tier": "縣市",
       "stationsReported": 344,
       "stationsTotal": 344,
-      "cecUpdated": "11/28 23:48",
+      "cecUpdated": "11/29 00:10",
       "candidateCount": 4,
       "top2": [
         {
@@ -477,7 +477,7 @@
       "tier": "縣市",
       "stationsReported": 236,
       "stationsTotal": 236,
-      "cecUpdated": "11/28 23:48",
+      "cecUpdated": "11/29 00:10",
       "candidateCount": 4,
       "top2": [
         {
@@ -503,7 +503,7 @@
       "tier": "縣市",
       "stationsReported": 121,
       "stationsTotal": 121,
-      "cecUpdated": "11/28 23:48",
+      "cecUpdated": "11/29 00:10",
       "candidateCount": 6,
       "top2": [
         {
@@ -529,7 +529,7 @@
       "tier": "縣市",
       "stationsReported": 101,
       "stationsTotal": 101,
-      "cecUpdated": "11/28 23:48",
+      "cecUpdated": "11/29 00:10",
       "candidateCount": 7,
       "top2": [
         {
@@ -555,7 +555,7 @@
       "tier": "縣市",
       "stationsReported": 12,
       "stationsTotal": 12,
-      "cecUpdated": "11/28 23:48",
+      "cecUpdated": "11/29 00:10",
       "candidateCount": 2,
       "top2": [
         {
