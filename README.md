@@ -24,7 +24,7 @@ python3 scripts/fetch_cec_council.py
 中選會頁面沒有標示現任，需人工維護：
 
 - 縣市長：`scripts/fetch_cec.py` 的 `INCUMBENTS`
-- 縣市議員：`scripts/council_incumbents.json`（目前只有臺北市、新北市）
+- 縣市議員：`scripts/council_incumbents.json`（22 縣市；來源與人工校正見檔案內 `_note`）
 
 ## 本機預覽
 
